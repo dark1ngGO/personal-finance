@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      FINANCE_DB: /data/finance.sqlite3
+    volumes:
+      - finance-data:/data
+volumes:
+  finance-data:

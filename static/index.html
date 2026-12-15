@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личные финансы</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <strong>Личные финансы</strong>
+    <div class="top-links">
+      <a href="/docs">Документация API</a>
+      <span id="username"></span>
+      <button id="logout" type="button" class="secondary" hidden>Выйти</button>
+    </div>
+  </header>
+  <main>
+    <p id="message" role="status" hidden></p>
+    <section id="login" class="panel login" hidden>
+      <h1>Вход</h1>
+      <form id="login-form">
+        <label>Логин<input name="username" required autocomplete="username"></label>
+        <label>Пароль<input name="password" type="password" required autocomplete="current-password"></label>
+        <button>Войти</button>
+      </form>
+      <details>
+        <summary>Демо-доступ</summary>
+        <dl><dt>С операциями</dt><dd><code>demo / demo123</code></dd>
+        <dt>Пустой профиль</dt><dd><code>empty / empty123</code></dd></dl>
+      </details>
+    </section>
+    <div id="dashboard" hidden>
+      <div class="heading">
+        <h1>Обзор месяца</h1>
+        <label>Месяц<input type="month" id="month" value="2026-09" required></label>
+      </div>
+      <div class="totals">
+        <section class="panel"><h2>Доходы</h2><p id="income" class="amount positive"></p></section>
+        <section class="panel"><h2>Расходы</h2><p id="expense" class="amount"></p></section>
+      </div>
+      <section id="transfer-panel" class="panel" hidden>
+        <h2>Возможные переводы</h2>
+        <div id="suggestions"></div>
+      </section>
+      <div class="columns">
+        <section class="panel">
+          <h2>По категориям</h2>
+          <div class="table-wrap">
+            <table><thead><tr><th>Категория</th><th>Тип</th><th>Сумма</th></tr></thead><tbody id="report"></tbody></table>
+          </div>
+        </section>
+        <section class="panel">
+          <h2>Бюджет месяца</h2>
+          <div class="table-wrap">
+            <table><thead><tr><th>Категория</th><th>Лимит</th><th>Расход</th><th>Остаток</th></tr></thead><tbody id="budgets"></tbody></table>
+          </div>
+          <form id="budget-form" class="inline">
+            <label>Категория<select name="category_id" required></select></label>
+            <label>Лимит<input name="amount" type="number" step="0.01" min="0" required></label>
+            <button>Сохранить</button>
+          </form>
+        </section>
+      </div>
+      <section class="panel">
+        <div class="section-heading">
+          <h2>Операции</h2>
+          <details>
+            <summary>Добавить операцию</summary>
+            <form id="operation-form" class="inline">
+              <label>Счёт<select name="account_id" required></select></label>
+              <label>Дата<input name="date" type="date" value="2026-09-10" required></label>
+              <label>Сумма со знаком<input name="amount" type="number" step="0.01" placeholder="-180.00" required></label>
+              <label>Описание<input name="description" placeholder="Кофе" required></label>
+              <label>Категория<select name="category_id"></select></label>
+              <button>Добавить</button>
+            </form>
+          </details>
+        </div>
+        <div class="table-wrap">
+          <table><thead><tr><th>Дата</th><th>Описание</th><th>Счёт</th><th>Категория</th><th>Сумма</th></tr></thead><tbody id="operations"></tbody></table>
+        </div>
+      </section>
+      <div class="columns">
+        <section class="panel">
+          <h2>Импорт выписки</h2>
+          <form id="import-form" class="inline">
+            <label>Счёт<select name="account_id" required></select></label>
+            <label>Файл CSV<input name="file" type="file" accept=".csv,text/csv" required></label>
+            <button>Загрузить</button>
+          </form>
+          <p>UTF-8, заголовок <code>date;amount;description</code></p>
+          <p id="import-result" role="status" hidden></p>
+        </section>
+        <section class="panel">
+          <h2>Счета</h2><ul id="accounts" class="tag-list"></ul>
+          <form id="account-form" class="inline">
+            <label>Название счёта<input name="name" required></label><button>Добавить</button>
+          </form>
+        </section>
+        <section class="panel">
+          <h2>Категории</h2><ul id="categories" class="tag-list"></ul>
+          <form id="category-form" class="inline">
+            <label>Название категории<input name="name" required></label>
+            <label>Тип<select name="kind"><option value="expense">Расход</option><option value="income">Доход</option></select></label>
+            <button>Добавить</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
